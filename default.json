@@ -3,7 +3,7 @@
   "description": "Shared Renovate preset for NotCybot repositories",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests",
+    "helpers:pinGitHubActionDigestsToSemver",
     ":configMigration",
     ":semanticCommits",
     ":automergeMinor",
