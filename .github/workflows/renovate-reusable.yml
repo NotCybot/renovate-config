@@ -15,8 +15,10 @@ jobs:
     runs-on: ubuntu-latest
     permissions: {}
     concurrency: renovate
-    # issue and PR edits only count when they are the bot's own (dashboard and rebase checkboxes)
+    # issue and PR edits only count when they are the bot's own (dashboard and rebase checkboxes).
+    # runs the bot triggers itself (dashboard updates, its merges) are skipped, they only queue up and cancel each other
     if: >-
+      github.actor != 'notcybot-bot[bot]' &&
       (github.event_name != 'issues' || github.event.issue.user.login == 'notcybot-bot[bot]') &&
       (github.event_name != 'pull_request' || github.event.pull_request.user.login == 'notcybot-bot[bot]')
     steps:
