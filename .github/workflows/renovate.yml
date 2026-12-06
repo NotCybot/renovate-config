@@ -1,12 +1,12 @@
 name: Renovate
 
-# when renovate opens PRs is decided by the schedule in default.json, the cron only makes sure it runs
+# weekly run; what may open on that run is decided by the schedule in default.json (weekends)
 on:
   workflow_dispatch:
   push:
     branches: [main]
   schedule:
-    - cron: "17 17 * * *"
+    - cron: "17 17 * * 6" # saturday evening
   issues:
     types: [edited]
   pull_request:
