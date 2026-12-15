@@ -9,7 +9,7 @@ jobs:
   renovate:
     runs-on: ubuntu-latest
     permissions:
-      id-token: write # OIDC token for gluon
+      id-token: write
     concurrency: renovate
     # issue and PR edits only count when they are the bot's own (dashboard and rebase checkboxes).
     # runs the bot triggers itself (dashboard updates, its merges) are skipped, they only queue up and cancel each other
