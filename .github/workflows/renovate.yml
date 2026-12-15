@@ -1,6 +1,6 @@
 name: Renovate
 
-# weekly run dispatched by gluon; what may open on that run is decided by the schedule in default.json (weekends)
+# dispatched by gluon; what may open on that run is decided by the schedules in default.json
 on:
   workflow_dispatch:
   push:

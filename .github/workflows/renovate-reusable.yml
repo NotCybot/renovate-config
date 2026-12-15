@@ -19,6 +19,20 @@ jobs:
       (github.event_name != 'issues' || github.event.issue.user.login == 'notcybot-bot[bot]') &&
       (github.event_name != 'pull_request' || github.event.pull_request.user.login == 'notcybot-bot[bot]')
     steps:
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: /tmp/renovate/cache/renovate/repository
+          key: renovate-cache-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            renovate-cache-${{ github.run_id }}-
+            renovate-cache-
+
+      # Renovate runs as uid 12021 in its container
+      - name: Fix restored cache ownership
+        run: |
+          mkdir -p /tmp/renovate/cache/renovate/repository /tmp/renovate/cache/containerbase
+          sudo chown -R 12021:0 /tmp/renovate/
+
       - name: Get app token
         id: token
         uses: profiidev/gluon@8b1f9f7999880d9ce827944899f971d2a9d781ba # v0.1.3
@@ -33,3 +47,4 @@ jobs:
         env:
           RENOVATE_REPOSITORIES: ${{ github.repository }}
           RENOVATE_PLATFORM_COMMIT: enabled
+          RENOVATE_REPOSITORY_CACHE: enabled
