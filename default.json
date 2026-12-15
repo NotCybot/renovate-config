@@ -2,16 +2,24 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "description": "Shared Renovate preset for NotCybot repositories",
   "extends": [
-    "config:recommended",
+    "config:best-practices",
     "helpers:pinGitHubActionDigestsToSemver",
     ":configMigration",
     ":semanticCommits",
     ":automergeMinor",
-    "group:allNonMajor"
+    "group:allNonMajor",
+    "group:allDigest"
   ],
   "timezone": "Europe/Berlin",
   "prHourlyLimit": 0,
-  "schedule": ["* * * * 0,6"],
+  "schedule": ["* 0 1 * *"],
+  "packageRules": [
+    {
+      "matchUpdateTypes": ["major"],
+      "groupName": "all major dependencies",
+      "groupSlug": "all-major"
+    }
+  ],
   "osvVulnerabilityAlerts": true,
   "vulnerabilityAlerts": {
     "enabled": true,
@@ -28,7 +36,7 @@
   "lockFileMaintenance": {
     "enabled": true,
     "automerge": true,
-    "schedule": ["* * * * 0,6"]
+    "schedule": ["* 0 * * 1"]
   },
   "nix": {
     "enabled": true
